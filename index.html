@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasty Ice-Cream – Ice-cream shop in Ahmedabad</title>
+<meta name="claude:search" content="Website for Tasty Ice-Cream, a neighbourhood ice-cream shop near Ashok Vatika, Ahmedabad. Shows flavours, opening hours (5pm to 10pm, Monday to Saturday), an open-now badge, and call, WhatsApp, email and directions buttons. Includes an inquiry form (name, item, quantity, email, mobile) that sends the details by WhatsApp or email. Bright pink and mint playful look with a big ice-cream cone illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFE3EC; --surface:#FFFFFF; --ink:#3B1A2A; --muted:#7A5565;
+  --berry:#C2185B; --mint:#BDEBDD; --choc:#4A2A1E; --line:#F3BFD1; --on-berry:#fff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#2A1220;--surface:#3A1B2E;--ink:#FFE9F1;--muted:#E3B7C9;--berry:#FF6FA5;--mint:#2F6B5A;--choc:#F0C9A8;--line:#5A2A44;--on-berry:#2A1220}
+}
+:root[data-theme="dark"]{--bg:#2A1220;--surface:#3A1B2E;--ink:#FFE9F1;--muted:#E3B7C9;--berry:#FF6FA5;--mint:#2F6B5A;--choc:#F0C9A8;--line:#5A2A44;--on-berry:#2A1220}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Fredoka",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:700 1.4rem "Fredoka",sans-serif;text-decoration:none;color:var(--berry)}
+nav a{margin-left:18px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:28px 0 64px}
+.hero h1{font-size:clamp(3rem,9vw,6rem);color:var(--berry);font-weight:700;letter-spacing:-.01em}
+.hero p{max-width:34ch;font-size:1.15rem;color:var(--muted);margin:18px 0 26px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem;margin-bottom:20px}
+.dot{width:10px;height:10px;border-radius:50%;background:#999}
+.badge.open .dot{background:#1FA85A}
+.badge.closed .dot{background:#D9534F}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--berry);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--berry);color:var(--on-berry)}
+.btn.ghost{color:var(--berry)}
+.cone{width:100%;max-width:380px;justify-self:center;overflow:visible}
+.drip{transform-box:fill-box;transform-origin:top;animation:drip 1.6s ease-out 1 both}
+@keyframes drip{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.drip{animation:none}}
+
+section{padding:56px 0}
+h2{font-size:clamp(2rem,5vw,2.8rem);color:var(--berry);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:46ch}
+.flavours{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.fl{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:18px 14px;text-align:center}
+.fl i{display:block;width:54px;height:54px;border-radius:50%;margin:0 auto 10px;border:3px solid var(--ink)}
+.fl b{font:600 1.05rem "Fredoka",sans-serif}
+
+.band{background:var(--mint);border-radius:36px;padding:40px 28px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--surface);border-radius:26px;padding:26px}
+.card h3{font-size:1.5rem;margin-bottom:12px;color:var(--choc)}
+table{border-collapse:collapse;width:100%}
+td{padding:7px 0;border-bottom:1px dashed var(--line)}
+td:last-child{text-align:right;font-weight:700}
+tr.off td:last-child{color:var(--muted);font-weight:500}
+tr.today td{color:var(--berry);font-weight:700}
+.card p{margin:.4em 0}
+.card .btns{margin-top:16px}
+#inquiry form{background:var(--surface);border:2px solid var(--line);border-radius:26px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+#inquiry label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.95rem}
+#inquiry .full{grid-column:1/-1}
+#inquiry input{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+#inquiry input:focus{border-color:var(--berry)}
+#inquiry .err{color:#D9534F;font-weight:500;font-size:.9rem;min-height:1.2em}
+#inquiry .btns{grid-column:1/-1}
+#inquiry button.btn{font:inherit;font-weight:700;cursor:pointer;background:transparent}
+#inquiry button.primary{background:var(--berry);color:var(--on-berry)}
+#inquiry .note{grid-column:1/-1;color:var(--muted);font-size:.9rem;margin:0}
+@media (max-width:760px){#inquiry form{grid-template-columns:1fr;padding:18px}}
+footer{text-align:center;color:var(--muted);padding:36px 0 28px;font-size:.95rem}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:left}
+  .cone{max-width:260px;order:-1}
+  .info{grid-template-columns:1fr}
+  nav a{margin-left:12px}
+  .band{padding:28px 16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">Tasty Ice-Cream</a>
+    <nav><a href="#flavours">Flavours</a><a href="#inquiry">Inquiry</a><a href="#visit">Visit us</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <div class="badge" id="badge" role="status"><span class="dot"></span><span id="badgeText">Checking hours…</span></div>
+        <h1>Tasty Ice-Cream</h1>
+        <p>Cold scoops, cones and sweet evenings. Come by after 5pm and treat yourself.</p>
+        <div class="btns">
+          <a class="btn primary" href="tel:+919824481181">Call 98244 81181</a>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=E81+near+Ashok+Vatika+SBR+Ahmedabad" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <svg class="cone" viewBox="0 0 300 420" role="img" aria-label="Ice-cream cone with three scoops">
+        <polygon points="80,200 220,200 150,410" fill="#E6A15C" stroke="#4A2A1E" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M100 232 L200 232 M118 270 L182 270 M134 308 L166 308 M104 205 L150 395 M196 205 L150 395" stroke="#B9722F" stroke-width="4" fill="none"/>
+        <circle cx="150" cy="168" r="70" fill="#BDEBDD" stroke="#4A2A1E" stroke-width="5"/>
+        <path class="drip" d="M92 190 q0 40 14 40 q14 0 14 -40z" fill="#BDEBDD" stroke="#4A2A1E" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="150" cy="112" r="64" fill="#FF8FB8" stroke="#4A2A1E" stroke-width="5"/>
+        <circle cx="150" cy="62" r="52" fill="#FFF1C9" stroke="#4A2A1E" stroke-width="5"/>
+        <circle cx="150" cy="14" r="13" fill="#D32F2F" stroke="#4A2A1E" stroke-width="5"/>
+        <path d="M150 2 q10 -16 24 -18" stroke="#4A2A1E" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g fill="#4A2A1E"><rect x="118" y="100" width="12" height="5" rx="2" transform="rotate(-25 124 102)"/><rect x="170" y="126" width="12" height="5" rx="2" transform="rotate(30 176 128)"/><rect x="132" y="140" width="12" height="5" rx="2" transform="rotate(15 138 142)"/><rect x="140" y="52" width="12" height="5" rx="2" transform="rotate(-15 146 54)"/><rect x="164" y="74" width="12" height="5" rx="2" transform="rotate(35 170 76)"/></g>
+      </svg>
+    </div>
+
+    <section id="flavours">
+      <h2>Our flavours</h2>
+      <p class="sub">A few favourites to start with. Ask at the counter for what’s fresh today.</p>
+      <div class="flavours">
+        <div class="fl"><i style="background:#FFF1C9"></i><b>Vanilla</b></div>
+        <div class="fl"><i style="background:#FF8FB8"></i><b>Strawberry</b></div>
+        <div class="fl"><i style="background:#7A4A35"></i><b>Chocolate</b></div>
+        <div class="fl"><i style="background:#F6C945"></i><b>Mango</b></div>
+        <div class="fl"><i style="background:#BDEBDD"></i><b>Pistachio</b></div>
+        <div class="fl"><i style="background:#E9D3B0"></i><b>Butterscotch</b></div>
+      </div>
+    </section>
+
+    <section id="inquiry">
+      <h2>Send an inquiry</h2>
+      <p class="sub">Tell us what you’d like and we’ll get back to you.</p>
+      <form id="inqForm" novalidate>
+        <label>Customer name<input id="fName" name="name" autocomplete="name" required></label>
+        <label>Item name<input id="fItem" name="item" list="items" required placeholder="e.g. Mango cone"></label>
+        <datalist id="items"><option value="Vanilla"><option value="Strawberry"><option value="Chocolate"><option value="Mango"><option value="Pistachio"><option value="Butterscotch"></datalist>
+        <label>Quantity<input id="fQty" name="qty" type="number" min="1" step="1" inputmode="numeric" required></label>
+        <label>Mobile number<input id="fMobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required placeholder="10-digit number"></label>
+        <label class="full">Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+        <div class="err full" id="fErr" role="alert"></div>
+        <div class="btns">
+          <button class="btn primary" type="submit">Send on WhatsApp</button>
+          <button class="btn ghost" type="button" id="mailBtn">Send by email</button>
+        </div>
+        <p class="note">Your message opens in WhatsApp or your email app, ready to send. Press send there to deliver it to the shop.</p>
+      </form>
+    </section>
+
+    <section id="visit">
+      <div class="band">
+        <h2 style="color:var(--choc)">Visit us</h2>
+        <p class="sub" style="color:var(--ink)">Walk in, call ahead or send a message.</p>
+        <div class="info">
+          <div class="card">
+            <h3>Opening hours</h3>
+            <table id="hours">
+              <tr data-d="1"><td>Monday</td><td>5pm – 10pm</td></tr>
+              <tr data-d="2"><td>Tuesday</td><td>5pm – 10pm</td></tr>
+              <tr data-d="3"><td>Wednesday</td><td>5pm – 10pm</td></tr>
+              <tr data-d="4"><td>Thursday</td><td>5pm – 10pm</td></tr>
+              <tr data-d="5"><td>Friday</td><td>5pm – 10pm</td></tr>
+              <tr data-d="6"><td>Saturday</td><td>5pm – 10pm</td></tr>
+              <tr class="off" data-d="0"><td>Sunday</td><td>Closed</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <h3>Find us</h3>
+            <p><b>Tasty Ice-Cream</b><br>E81, near Ashok Vatika,<br>SBR, Ahmedabad</p>
+            <p>Phone: <a href="tel:+919824481181">9824481181</a><br>Email: <a href="mailto:shahkimayah046@gmail.com">shahkimayah046@gmail.com</a></p>
+            <div class="btns">
+              <a class="btn primary" href="https://wa.me/919824481181" target="_blank" rel="noopener">WhatsApp us</a>
+              <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=E81+near+Ashok+Vatika+SBR+Ahmedabad" target="_blank" rel="noopener">Open in Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr">2026</span> Tasty Ice-Cream. Open Monday to Saturday, 5pm to 10pm.</footer>
+</div>
+<script>
+(function(){
+  try{
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var g=function(t){return p.filter(function(x){return x.type===t})[0].value};
+    var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    var d=map[g('weekday')], h=parseInt(g('hour'),10)%24, m=parseInt(g('minute'),10);
+    var mins=h*60+m, open=d!==0&&mins>=1020&&mins<1320;
+    var b=document.getElementById('badge');
+    b.className='badge '+(open?'open':'closed');
+    document.getElementById('badgeText').textContent=open?'Open now · until 10pm':(d!==0&&mins<1020?'Closed · opens today at 5pm':'Closed · opens 5pm Monday to Saturday');
+    var row=document.querySelector('#hours tr[data-d="'+d+'"]'); if(row) row.classList.add('today');
+    document.getElementById('yr').textContent=new Date().getFullYear();
+  }catch(e){document.getElementById('badgeText').textContent='Open 5pm – 10pm, Mon – Sat';}
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('inqForm'), err=document.getElementById('fErr');
+  function v(id){return document.getElementById(id).value.trim()}
+  function data(){
+    var mob=v('fMobile').replace(/[\s\-()]/g,'').replace(/^(\+91|91|0)(?=\d{10}$)/,'');
+    var q=parseInt(v('fQty'),10);
+    if(!v('fName')){return 'Please enter your name.'}
+    if(!v('fItem')){return 'Please enter the item name.'}
+    if(!(q>=1)){return 'Please enter a quantity of 1 or more.'}
+    if(!/^[6-9]\d{9}$/.test(mob)){return 'Please enter a valid 10-digit mobile number.'}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('fEmail'))){return 'Please enter a valid email address.'}
+    return {name:v('fName'),item:v('fItem'),qty:q,mobile:mob,email:v('fEmail')};
+  }
+  function text(d){
+    return 'New inquiry for Tasty Ice-Cream\n\nName: '+d.name+'\nItem: '+d.item+'\nQuantity: '+d.qty+'\nMobile: '+d.mobile+'\nEmail: '+d.email;
+  }
+  function run(kind){
+    var d=data();
+    if(typeof d==='string'){err.textContent=d;return}
+    err.textContent='';
+    var t=encodeURIComponent(text(d));
+    var url=kind==='wa'
+      ? 'https://wa.me/919824481181?text='+t
+      : 'mailto:shahkimayah046@gmail.com?subject='+encodeURIComponent('Inquiry from '+d.name)+'&body='+t;
+    if(kind==='wa'){window.open(url,'_blank','noopener')}else{window.location.href=url}
+  }
+  f.addEventListener('submit',function(e){e.preventDefault();run('wa')});
+  document.getElementById('mailBtn').addEventListener('click',function(){run('mail')});
+})();
+</script>
+</body>
+</html>
